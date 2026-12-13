@@ -21,7 +21,3 @@ designed for Cafenets, Gamenets and office environments.
 3. Select desired mode
 4. Apply DNS
 
-## Creator
-Created by Mordad Cafenet  
-Reza Bazzi  
-Gorgan – Iran
