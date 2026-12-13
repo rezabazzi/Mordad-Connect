@@ -3,10 +3,10 @@ document.getElementById("check").addEventListener("click", () => {
     const url = new URL(tabs[0].url);
     const domain = url.hostname;
 
-    document.getElementById("result").innerHTML =
+    document.getElementById("result").textContent =
       "Site: " + domain +
-      "<br>Recommended DNS:<br>" +
-      "Cloudflare (1.1.1.1)<br>" +
+      "\nRecommended DNS:\n" +
+      "Cloudflare (1.1.1.1)\n" +
       "Status: Tested & Stable";
   });
 });
