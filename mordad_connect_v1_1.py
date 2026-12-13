@@ -102,7 +102,7 @@ tk.Button(
 
 tk.Label(
     root,
-    text="Created by Mordad Cafenet\nGorgan – Iran",
+    text="Created by Mordad Cafenet",
     fg="gray",
     font=("Segoe UI", 8)
 ).pack(side="bottom", pady=10)
