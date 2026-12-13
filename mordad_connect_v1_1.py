@@ -11,31 +11,42 @@ DNS_LIST = {
 }
 
 def apply_dns(dns):
+    """Apply DNS using argument arrays; never pass interface names through a shell."""
     try:
-        output = subprocess.check_output(
-            'netsh interface show interface',
-            shell=True, text=True
-        )
+        output = subprocess.run(
+            ["netsh", "interface", "show", "interface"],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        ).stdout
+
         iface = None
         for line in output.splitlines():
-            if "Connected" in line:
-                iface = line.split()[-1]
+            columns = line.split(None, 3)
+            if len(columns) == 4 and columns[1].lower() == "connected":
+                iface = columns[3].strip()
                 break
 
         if not iface:
             return False
 
-        subprocess.call(
-            f'netsh interface ip set dns name="{iface}" static {dns[0]}',
-            shell=True
+        subprocess.run(
+            ["netsh", "interface", "ip", "set", "dns", f"name={iface}", "static", dns[0]],
+            check=True,
+            capture_output=True,
+            text=True,
         )
-        subprocess.call(
-            f'netsh interface ip add dns name="{iface}" {dns[1]} index=2',
-            shell=True
+        subprocess.run(
+            ["netsh", "interface", "ip", "add", "dns", f"name={iface}", dns[1], "index=2"],
+            check=True,
+            capture_output=True,
+            text=True,
         )
-        subprocess.call('ipconfig /flushdns', shell=True)
+        subprocess.run(["ipconfig", "/flushdns"], check=True, capture_output=True, text=True)
         return True
-    except:
+    except (OSError, subprocess.SubprocessError):
         return False
 
 def set_mode(mode):
